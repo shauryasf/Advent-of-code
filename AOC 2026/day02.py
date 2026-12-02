@@ -12,16 +12,6 @@ def walk(string):
     return res
 
 def solve(data):
-
-    c = Counter(data)
-    r = c['r']
-    o = c['o']
-    y = c['y']
-    g = c['g']
-    b = c['b']
-    v = c['v']
-    string = 'r' * r + 'v' * v + 'o' * o + 'b' * b + 'y' * y + 'g' * g
-
     p1 = walk(data)
     p2 = 0
     for i in permutations('roygbv'):
