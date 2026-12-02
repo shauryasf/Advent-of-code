@@ -14,6 +14,7 @@ def walk(string):
 def solve(data):
     p1 = walk(data)
     p2 = 0
+    c = Counter(data)
     for i in permutations('roygbv'):
         string = ''
         for char in i:
