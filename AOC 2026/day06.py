@@ -41,11 +41,10 @@ def part1(data):
         if deg[node] == 4 and dist[node] == l:
             return node, graph
         
-def explore(graph, moves):
+def explore(graph, moves, centid):
     n = isqrt(len(graph))
     centre = (n//2, n//2)
     x, y = centre
-    centid = 1360
     bfs = []
     mapper = {centid : centre}
     seen = {centre}
@@ -103,7 +102,7 @@ def explore(graph, moves):
 def solve(data):
     p1, graph = part1(data)
     for m in permutations(move):
-        ret = explore(graph, m)
+        ret = explore(graph, m, p1)
         if ret:
             x, y = ret[0]
             x2, y2 = ret[1]
