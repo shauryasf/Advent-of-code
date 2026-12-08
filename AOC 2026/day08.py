@@ -1,8 +1,5 @@
-from math import ceil
-
-
 big = int(1e14)
-
+eps = 1e-9
 def solve(data):
     stuff = []
     for line in data.split('\n'):
@@ -14,7 +11,11 @@ def solve(data):
     l = len(seed)
     def find(pos):
         while pos >= l:
-            s = ceil(((1 + 8 * (pos + 1 - l))**0.5 - 1)/2)
+            num = ((1 + 8 * (pos + 1 - l))**0.5 - 1)
+            if abs(num - int(num)) < eps:
+                s = int(num//2)
+            else:
+                s = int(num//2 + 1)
             pos = 2 * s + l + s * (s - 1)//2 - pos - 2
         return seed[pos]
     p1 =  ''.join(find(offset - 1 + i) for i in range(length))
