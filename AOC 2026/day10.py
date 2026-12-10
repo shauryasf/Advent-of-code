@@ -11,7 +11,7 @@ def heuristic(curr, dist):
     return val
         
 
-def p1(grid):
+def part1(grid):
     g = grid.split('\n')
     n = len(g)
     m = len(g[0])
@@ -72,12 +72,12 @@ def find(grid, start, goal, dist):
 
 def solve(data):
     grids = data.split('\n\n')
-    part1 = 1
-    part2 = 1
+    p1 = 1
+    p2 = 1
     for grid in grids:
         start, goal, ret, dist = p1(grid)
-        part1 *= ret
+        p1 *= ret
         ret2 = find(grid, start, goal, dist)
-        part2 *= ret2
+        p2 *= ret2
 
-    return part1, part2
+    return p1, p2
