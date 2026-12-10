@@ -8,7 +8,6 @@ def heuristic(curr, dist):
     val = 0
     for x, y in curr:
         val = max(val, dist[x][y])
-
     return val
         
 
@@ -24,14 +23,10 @@ def p1(grid):
                 starts.append((i, j))
             elif g[i][j] == 'S':
                 goals.append((i, j))
-
-
-
     bfs = goals.copy()
     vis2 = [[-1] * m for _ in range(n)]
     for x, y in goals:
         vis2[x][y] = 0
-
     for x, y in bfs:
         for dx, dy in moves:
             nx, ny = x + dx, y + dy
@@ -74,8 +69,8 @@ def find(grid, start, goal, dist):
                     if child == goal:
                         return vis[child]
                     heappush(heap, (vis[child] + h2, child))
-def solve(data):
 
+def solve(data):
     grids = data.split('\n\n')
     part1 = 1
     part2 = 1
