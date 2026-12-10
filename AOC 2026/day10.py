@@ -24,20 +24,20 @@ def p1(grid):
             elif g[i][j] == 'S':
                 goals.append((i, j))
     bfs = goals.copy()
-    vis2 = [[-1] * m for _ in range(n)]
+    vis = [[-1] * m for _ in range(n)]
     for x, y in goals:
-        vis2[x][y] = 0
+        vis[x][y] = 0
     for x, y in bfs:
         for dx, dy in moves:
             nx, ny = x + dx, y + dy
-            if 0 <= nx < n and 0 <= ny < m and vis2[nx][ny] == -1 and g[nx][ny] != '#':
-                vis2[nx][ny] = vis2[x][y] + 1
+            if 0 <= nx < n and 0 <= ny < m and vis[nx][ny] == -1 and g[nx][ny] != '#':
+                vis[nx][ny] = vis[x][y] + 1
                 bfs.append((nx, ny))
     score = 0
     for x, y in starts:
-        score += vis2[x][y]
+        score += vis[x][y]
 
-    return tuple(starts), tuple(goals), score, vis2
+    return tuple(starts), tuple(goals), score, vis
 
 def find(grid, start, goal, dist):
     g = grid.split('\n')
