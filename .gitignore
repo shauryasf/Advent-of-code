@@ -2,3 +2,4 @@
 *.txt
 *.cph
 solve*.py
+.vscode
